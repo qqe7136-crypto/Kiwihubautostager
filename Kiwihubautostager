@@ -1,0 +1,232 @@
+
+-- open source
+
+if game:GetService("CoreGui"):FindFirstChild("KiwiHub") then
+
+	game:GetService("CoreGui"):FindFirstChild("KiwiHub"):Destroy()end
+
+--// Services
+
+local TweenService = game:GetService("TweenService")
+
+local Players = game:GetService("Players")
+
+local Player = Players.LocalPlayer
+
+local Character = Player.Character or Player.CharacterAdded:Wait()
+
+local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+
+--// Main GUI
+
+local KiwiHub = Instance.new("ScreenGui")
+
+KiwiHub.Name = "KiwiHub"
+
+KiwiHub.Parent = game:GetService("CoreGui")
+
+local Frame = Instance.new("Frame")
+
+Frame.Size = UDim2.new(0, 260, 0, 180)
+
+Frame.Position = UDim2.new(0.5, -130, 0.5, -90)
+
+Frame.BackgroundColor3 = Color3.fromRGB(56, 190, 78)
+
+Frame.BorderSizePixel = 0
+
+Frame.BackgroundTransparency = 0.05
+
+Frame.Active = true
+
+Frame.Draggable = true
+
+Frame.Parent = KiwiHub
+
+local Title = Instance.new("TextLabel")
+
+Title.Size = UDim2.new(1, 0, 0, 30)
+
+Title.BackgroundTransparency = 1
+
+Title.Text = "🥝 Kiwi Hub - Stage Auto"
+
+Title.Font = Enum.Font.GothamBold
+
+Title.TextSize = 18
+
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+Title.Parent = Frame
+
+--// Notification Function
+
+local function KiwiNotify(text)
+
+	local nFrame = Instance.new("Frame")
+
+	nFrame.Size = UDim2.new(0, 220, 0, 40)
+
+	nFrame.Position = UDim2.new(0.5, -110, 1, 50)
+
+	nFrame.BackgroundColor3 = Color3.fromRGB(80, 255, 110)
+
+	nFrame.BackgroundTransparency = 0.1
+
+	nFrame.BorderSizePixel = 0
+
+	nFrame.Parent = KiwiHub
+
+	local label = Instance.new("TextLabel")
+
+	label.Size = UDim2.new(1, 0, 1, 0)
+
+	label.BackgroundTransparency = 1
+
+	label.Text = "🥝 Kiwi says: " .. text
+
+	label.TextColor3 = Color3.fromRGB(0, 0, 0)
+
+	label.Font = Enum.Font.Gotham
+
+	label.TextSize = 14
+
+	label.Parent = nFrame
+
+	local inTween = TweenService:Create(nFrame, TweenInfo.new(0.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -110, 1, -60)})
+
+	inTween:Play()
+
+	task.wait(3)
+
+	local outTween = TweenService:Create(nFrame, TweenInfo.new(0.6, Enum.EasingStyle.Quad), {Position = UDim2.new(0.5, -110, 1, 50)})
+
+	outTween:Play()
+
+	task.wait(0.7)
+
+	nFrame:Destroy()
+
+end
+
+--// Custom Warning Notification Before Load
+
+KiwiNotify("This only has Stage 1 & Stage 2 supportability for now*")
+
+--// Buttons
+
+local UIListLayout = Instance.new("UIListLayout")
+
+UIListLayout.Padding = UDim.new(0, 10)
+
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+UIListLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+
+UIListLayout.Parent = Frame
+
+local function createButton(text)
+
+	local btn = Instance.new("TextButton")
+
+	btn.Size = UDim2.new(0, 200, 0, 40)
+
+	btn.BackgroundColor3 = Color3.fromRGB(30, 150, 60)
+
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	btn.Text = text
+
+	btn.Font = Enum.Font.GothamBold
+
+	btn.TextSize = 16
+
+	btn.AutoButtonColor = true
+
+	btn.Parent = Frame
+
+	return btn
+
+end
+
+--// Stage 1 Button
+
+local Btn1 = createButton("▶️ Do Stage 1")
+
+Btn1.MouseButton1Click:Connect(function()
+
+	KiwiNotify("Starting Stage 1 auto...")
+
+	local tween = TweenService:Create(HumanoidRootPart, TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {CFrame = CFrame.new(-50.58, 23.42, -31.18)})
+
+	tween:Play()
+
+	tween.Completed:Wait()
+
+	task.wait(0.3)
+
+	HumanoidRootPart.CFrame = CFrame.new(-712.03, 131.53, 7.92)
+
+	KiwiNotify("Completed! Pls go in Stage 2 🥝")
+
+end)
+
+--// Stage 2 Button
+
+local Btn2 = createButton("▶️ Do Stage 2")
+
+Btn2.MouseButton1Click:Connect(function()
+
+	KiwiNotify("Bypassing Anticheat... 🍃")
+
+	-- Loading Screen
+
+	local Loading = Instance.new("Frame")
+
+	Loading.Size = UDim2.new(0, 260, 0, 180)
+
+	Loading.Position = Frame.Position
+
+	Loading.BackgroundColor3 = Color3.fromRGB(50, 180, 80)
+
+	Loading.BorderSizePixel = 0
+
+	Loading.Parent = KiwiHub
+
+	local Text = Instance.new("TextLabel")
+
+	Text.Size = UDim2.new(1, 0, 1, 0)
+
+	Text.Text = "🥝 Bypassing Anticheat...\n(Please Wait)"
+
+	Text.Font = Enum.Font.GothamBold
+
+	Text.TextSize = 18
+
+	Text.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+	Text.BackgroundTransparency = 1
+
+	Text.Parent = Loading
+
+	for i = 1, 100, math.random(5, 20) do
+
+		Text.Text = "🥝 Bypassing Anticheat... ("..i.."%)"
+
+		task.wait(0.2)
+
+	end
+
+	Loading:Destroy()
+
+	-- Move Player
+
+	local tween = TweenService:Create(HumanoidRootPart, TweenInfo.new(4, Enum.EasingStyle.Linear), {CFrame = CFrame.new(-1468.75, 28.25, -12.08)})
+
+	tween:Play()
+
+	tween.Completed:Wait()
+
+	KiwiNotify("Completed! You can go into next stage 🥝\n(No current Stage 3 or 10 autos yet!)")
+
+end)
